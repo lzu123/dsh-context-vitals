@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Context Vitals",
+    "description": "Real-time conversation health dashboard: context occupancy, interaction turns, topic complexity and anomalies feed a local risk score with alerts and a one-click lossless handoff memo. Dark mode and mobile layouts included; everything is computed on this device with no stored inputs.",
+    "detail": "docs/DETAIL.md"
+  }
+}

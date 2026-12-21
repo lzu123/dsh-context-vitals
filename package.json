@@ -1,0 +1,60 @@
+{
+  "name": "dsh-context-vitals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Context Vitals — a local-only conversation health dashboard for DeepSeek Harness with a sidebar entry, risk gauge, alerts, lossless handoff memo, import/export, and in-chat quick commands.",
+  "type": "module",
+  "main": "./index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lzu123/dsh-context-vitals.git"
+  },
+  "homepage": "https://github.com/lzu123/dsh-context-vitals#readme",
+  "bugs": {
+    "url": "https://github.com/lzu123/dsh-context-vitals/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "context",
+    "dashboard",
+    "handoff"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "locale/zh.json",
+    "locale/en.json",
+    "docs",
+    "docs/DETAIL.md",
+    "icon.svg",
+    "src/engine.cjs",
+    "src/i18n.cjs",
+    "src/client.js",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build-client.cjs",
+    "test": "node --test --test-isolation=none tests/engine.test.cjs tests/bundle.test.cjs tests/host.test.cjs tests/scenarios.test.cjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
